@@ -48,6 +48,8 @@ type LoadTimeConfiguration interface {
 	IPv4Address() netip.Addr
 	IPv6Address() netip.Addr
 	GetNodeMAC() mac.MAC
+	GetIfIndex() int
+	GetEndpointNetNsCookie() uint64
 }
 
 // CompileTimeConfiguration provides datapath implementations a clean interface

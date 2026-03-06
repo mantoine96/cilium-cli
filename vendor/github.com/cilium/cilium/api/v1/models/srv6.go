@@ -29,7 +29,7 @@ type Srv6 struct {
 	Enabled bool `json:"enabled,omitempty"`
 
 	// srv6 encap mode
-	// Enum: [SRH Reduced]
+	// Enum: ["SRH","Reduced"]
 	Srv6EncapMode string `json:"srv6EncapMode,omitempty"`
 }
 
@@ -47,7 +47,7 @@ func (m *Srv6) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-var srv6TypeSrv6EncapModePropEnum []interface{}
+var srv6TypeSrv6EncapModePropEnum []any
 
 func init() {
 	var res []string

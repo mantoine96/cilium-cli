@@ -4,12 +4,14 @@
 package types
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/pflag"
 
 	"github.com/cilium/cilium/pkg/defaults"
+	ipamOption "github.com/cilium/cilium/pkg/ipam/option"
 	"github.com/cilium/cilium/pkg/logging/logfields"
 )
 
@@ -66,6 +68,20 @@ func (c ClusterInfo) ValidateStrict(log logrus.FieldLogger) error {
 	return c.validateName(log)
 }
 
+// ValidateBuggyClusterID returns an error if a buggy cluster ID (i.e., with the
+// 7th bit set) is used in combination with ENI IPAM mode or AWS CNI chaining.
+func (c ClusterInfo) ValidateBuggyClusterID(ipamMode, chainingMode string) error {
+	if (c.ID&0x80) != 0 && (ipamMode == ipamOption.IPAMENI || ipamMode == ipamOption.IPAMAlibabaCloud || chainingMode == "aws-cni") {
+		return errors.New("Cilium is currently affected by a bug that causes traffic matched " +
+			"by network policies to be incorrectly dropped when running in either ENI mode (both " +
+			"AWS and AlibabaCloud) or AWS VPC CNI chaining mode, if the cluster ID is 128-255 (and " +
+			"384-511 when max-connected-clusters=511). " +
+			"Please refer to https://github.com/cilium/cilium/issues/21330 for additional details.")
+	}
+
+	return nil
+}
+
 func (c ClusterInfo) validateName(log logrus.FieldLogger) error {
 	if err := ValidateClusterName(c.Name); err != nil {
 		log.WithField(logfields.ClusterName, c.Name).WithError(err).
@@ -98,4 +114,27 @@ func (c ClusterInfo) ValidateRemoteConfig(config CiliumClusterConfig) error {
 	}
 
 	return nil
+}
+
+// QuirksConfig allows the user to configure how Cilium behaves when a set
+// of incompatible options are configured together into the agent.
+type QuirksConfig struct {
+	// AllowUnsafePolicySKBUsage determines whether to hard-fail startup
+	// due to detection of a configuration combination that may trigger
+	// connection impact in the dataplane due to clustermesh IDs
+	// conflicting with other usage of skb->mark field. See GH-21330.
+	AllowUnsafePolicySKBUsage bool
+}
+
+var DefaultQuirks = QuirksConfig{
+	AllowUnsafePolicySKBUsage: false,
+}
+
+func (_ QuirksConfig) Flags(flags *pflag.FlagSet) {
+	flags.Bool("allow-unsafe-policy-skb-usage", false,
+		"Allow the daemon to continue to operate even if conflicting "+
+			"clustermesh ID configuration is detected which may "+
+			"impact the ability for Cilium to enforce network "+
+			"policy both within and across clusters")
+	flags.MarkHidden("allow-unsafe-policy-skb-usage")
 }

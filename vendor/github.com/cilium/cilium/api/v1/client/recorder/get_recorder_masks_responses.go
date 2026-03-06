@@ -9,6 +9,8 @@ package recorder
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetRecorderMasksReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetRecorderMasksReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetRecorderMasksReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetRecorderMasksOK()
@@ -82,11 +84,13 @@ func (o *GetRecorderMasksOK) Code() int {
 }
 
 func (o *GetRecorderMasksOK) Error() string {
-	return fmt.Sprintf("[GET /recorder/masks][%d] getRecorderMasksOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /recorder/masks][%d] getRecorderMasksOK %s", 200, payload)
 }
 
 func (o *GetRecorderMasksOK) String() string {
-	return fmt.Sprintf("[GET /recorder/masks][%d] getRecorderMasksOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /recorder/masks][%d] getRecorderMasksOK %s", 200, payload)
 }
 
 func (o *GetRecorderMasksOK) GetPayload() []*models.RecorderMask {
@@ -96,7 +100,7 @@ func (o *GetRecorderMasksOK) GetPayload() []*models.RecorderMask {
 func (o *GetRecorderMasksOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

@@ -9,6 +9,8 @@ package endpoint
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetEndpointReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetEndpointReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetEndpointReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetEndpointOK()
@@ -94,11 +96,13 @@ func (o *GetEndpointOK) Code() int {
 }
 
 func (o *GetEndpointOK) Error() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointOK %s", 200, payload)
 }
 
 func (o *GetEndpointOK) String() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointOK %s", 200, payload)
 }
 
 func (o *GetEndpointOK) GetPayload() []*models.Endpoint {
@@ -108,7 +112,7 @@ func (o *GetEndpointOK) GetPayload() []*models.Endpoint {
 func (o *GetEndpointOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -159,11 +163,11 @@ func (o *GetEndpointNotFound) Code() int {
 }
 
 func (o *GetEndpointNotFound) Error() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointNotFound ", 404)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointNotFound", 404)
 }
 
 func (o *GetEndpointNotFound) String() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointNotFound ", 404)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointNotFound", 404)
 }
 
 func (o *GetEndpointNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -215,11 +219,11 @@ func (o *GetEndpointTooManyRequests) Code() int {
 }
 
 func (o *GetEndpointTooManyRequests) Error() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointTooManyRequests ", 429)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointTooManyRequests", 429)
 }
 
 func (o *GetEndpointTooManyRequests) String() string {
-	return fmt.Sprintf("[GET /endpoint][%d] getEndpointTooManyRequests ", 429)
+	return fmt.Sprintf("[GET /endpoint][%d] getEndpointTooManyRequests", 429)
 }
 
 func (o *GetEndpointTooManyRequests) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {

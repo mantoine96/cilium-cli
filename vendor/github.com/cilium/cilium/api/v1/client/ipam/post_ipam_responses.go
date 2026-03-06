@@ -9,6 +9,8 @@ package ipam
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type PostIpamReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *PostIpamReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *PostIpamReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 201:
 		result := NewPostIpamCreated()
@@ -94,11 +96,13 @@ func (o *PostIpamCreated) Code() int {
 }
 
 func (o *PostIpamCreated) Error() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamCreated  %+v", 201, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamCreated %s", 201, payload)
 }
 
 func (o *PostIpamCreated) String() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamCreated  %+v", 201, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamCreated %s", 201, payload)
 }
 
 func (o *PostIpamCreated) GetPayload() *models.IPAMResponse {
@@ -110,7 +114,7 @@ func (o *PostIpamCreated) readResponse(response runtime.ClientResponse, consumer
 	o.Payload = new(models.IPAMResponse)
 
 	// response payload
-	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -161,11 +165,11 @@ func (o *PostIpamForbidden) Code() int {
 }
 
 func (o *PostIpamForbidden) Error() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamForbidden ", 403)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamForbidden", 403)
 }
 
 func (o *PostIpamForbidden) String() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamForbidden ", 403)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamForbidden", 403)
 }
 
 func (o *PostIpamForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -218,11 +222,13 @@ func (o *PostIpamFailure) Code() int {
 }
 
 func (o *PostIpamFailure) Error() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamFailure  %+v", 502, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamFailure %s", 502, payload)
 }
 
 func (o *PostIpamFailure) String() string {
-	return fmt.Sprintf("[POST /ipam][%d] postIpamFailure  %+v", 502, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[POST /ipam][%d] postIpamFailure %s", 502, payload)
 }
 
 func (o *PostIpamFailure) GetPayload() models.Error {
@@ -232,7 +238,7 @@ func (o *PostIpamFailure) GetPayload() models.Error {
 func (o *PostIpamFailure) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

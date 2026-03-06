@@ -9,6 +9,8 @@ package service
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type DeleteServiceIDReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *DeleteServiceIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *DeleteServiceIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewDeleteServiceIDOK()
@@ -99,11 +101,11 @@ func (o *DeleteServiceIDOK) Code() int {
 }
 
 func (o *DeleteServiceIDOK) Error() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdOK ", 200)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdOK", 200)
 }
 
 func (o *DeleteServiceIDOK) String() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdOK ", 200)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdOK", 200)
 }
 
 func (o *DeleteServiceIDOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -155,11 +157,11 @@ func (o *DeleteServiceIDForbidden) Code() int {
 }
 
 func (o *DeleteServiceIDForbidden) Error() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdForbidden ", 403)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdForbidden", 403)
 }
 
 func (o *DeleteServiceIDForbidden) String() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdForbidden ", 403)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdForbidden", 403)
 }
 
 func (o *DeleteServiceIDForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -211,11 +213,11 @@ func (o *DeleteServiceIDNotFound) Code() int {
 }
 
 func (o *DeleteServiceIDNotFound) Error() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdNotFound ", 404)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdNotFound", 404)
 }
 
 func (o *DeleteServiceIDNotFound) String() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdNotFound ", 404)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdNotFound", 404)
 }
 
 func (o *DeleteServiceIDNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -268,11 +270,13 @@ func (o *DeleteServiceIDFailure) Code() int {
 }
 
 func (o *DeleteServiceIDFailure) Error() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdFailure %s", 500, payload)
 }
 
 func (o *DeleteServiceIDFailure) String() string {
-	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[DELETE /service/{id}][%d] deleteServiceIdFailure %s", 500, payload)
 }
 
 func (o *DeleteServiceIDFailure) GetPayload() models.Error {
@@ -282,7 +286,7 @@ func (o *DeleteServiceIDFailure) GetPayload() models.Error {
 func (o *DeleteServiceIDFailure) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

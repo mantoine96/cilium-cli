@@ -9,6 +9,8 @@ package recorder
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetRecorderReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetRecorderReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetRecorderReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetRecorderOK()
@@ -82,11 +84,13 @@ func (o *GetRecorderOK) Code() int {
 }
 
 func (o *GetRecorderOK) Error() string {
-	return fmt.Sprintf("[GET /recorder][%d] getRecorderOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /recorder][%d] getRecorderOK %s", 200, payload)
 }
 
 func (o *GetRecorderOK) String() string {
-	return fmt.Sprintf("[GET /recorder][%d] getRecorderOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /recorder][%d] getRecorderOK %s", 200, payload)
 }
 
 func (o *GetRecorderOK) GetPayload() []*models.Recorder {
@@ -96,7 +100,7 @@ func (o *GetRecorderOK) GetPayload() []*models.Recorder {
 func (o *GetRecorderOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
