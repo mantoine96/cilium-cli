@@ -9,6 +9,8 @@ package policy
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetFqdnCacheReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetFqdnCacheReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetFqdnCacheReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetFqdnCacheOK()
@@ -94,11 +96,13 @@ func (o *GetFqdnCacheOK) Code() int {
 }
 
 func (o *GetFqdnCacheOK) Error() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheOK %s", 200, payload)
 }
 
 func (o *GetFqdnCacheOK) String() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheOK %s", 200, payload)
 }
 
 func (o *GetFqdnCacheOK) GetPayload() []*models.DNSLookup {
@@ -108,7 +112,7 @@ func (o *GetFqdnCacheOK) GetPayload() []*models.DNSLookup {
 func (o *GetFqdnCacheOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -160,11 +164,13 @@ func (o *GetFqdnCacheBadRequest) Code() int {
 }
 
 func (o *GetFqdnCacheBadRequest) Error() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheBadRequest  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheBadRequest %s", 400, payload)
 }
 
 func (o *GetFqdnCacheBadRequest) String() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheBadRequest  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheBadRequest %s", 400, payload)
 }
 
 func (o *GetFqdnCacheBadRequest) GetPayload() models.Error {
@@ -174,7 +180,7 @@ func (o *GetFqdnCacheBadRequest) GetPayload() models.Error {
 func (o *GetFqdnCacheBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -225,11 +231,11 @@ func (o *GetFqdnCacheNotFound) Code() int {
 }
 
 func (o *GetFqdnCacheNotFound) Error() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheNotFound ", 404)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheNotFound", 404)
 }
 
 func (o *GetFqdnCacheNotFound) String() string {
-	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheNotFound ", 404)
+	return fmt.Sprintf("[GET /fqdn/cache][%d] getFqdnCacheNotFound", 404)
 }
 
 func (o *GetFqdnCacheNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {

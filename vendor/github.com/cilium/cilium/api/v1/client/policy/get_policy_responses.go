@@ -9,6 +9,8 @@ package policy
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetPolicyReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetPolicyReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetPolicyReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetPolicyOK()
@@ -88,11 +90,13 @@ func (o *GetPolicyOK) Code() int {
 }
 
 func (o *GetPolicyOK) Error() string {
-	return fmt.Sprintf("[GET /policy][%d] getPolicyOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /policy][%d] getPolicyOK %s", 200, payload)
 }
 
 func (o *GetPolicyOK) String() string {
-	return fmt.Sprintf("[GET /policy][%d] getPolicyOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /policy][%d] getPolicyOK %s", 200, payload)
 }
 
 func (o *GetPolicyOK) GetPayload() *models.Policy {
@@ -104,7 +108,7 @@ func (o *GetPolicyOK) readResponse(response runtime.ClientResponse, consumer run
 	o.Payload = new(models.Policy)
 
 	// response payload
-	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -155,11 +159,11 @@ func (o *GetPolicyNotFound) Code() int {
 }
 
 func (o *GetPolicyNotFound) Error() string {
-	return fmt.Sprintf("[GET /policy][%d] getPolicyNotFound ", 404)
+	return fmt.Sprintf("[GET /policy][%d] getPolicyNotFound", 404)
 }
 
 func (o *GetPolicyNotFound) String() string {
-	return fmt.Sprintf("[GET /policy][%d] getPolicyNotFound ", 404)
+	return fmt.Sprintf("[GET /policy][%d] getPolicyNotFound", 404)
 }
 
 func (o *GetPolicyNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {

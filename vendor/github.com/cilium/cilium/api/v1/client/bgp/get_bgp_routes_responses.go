@@ -9,6 +9,8 @@ package bgp
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetBgpRoutesReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetBgpRoutesReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetBgpRoutesReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetBgpRoutesOK()
@@ -94,11 +96,13 @@ func (o *GetBgpRoutesOK) Code() int {
 }
 
 func (o *GetBgpRoutesOK) Error() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesOK %s", 200, payload)
 }
 
 func (o *GetBgpRoutesOK) String() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesOK %s", 200, payload)
 }
 
 func (o *GetBgpRoutesOK) GetPayload() []*models.BgpRoute {
@@ -108,7 +112,7 @@ func (o *GetBgpRoutesOK) GetPayload() []*models.BgpRoute {
 func (o *GetBgpRoutesOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -160,11 +164,13 @@ func (o *GetBgpRoutesInternalServerError) Code() int {
 }
 
 func (o *GetBgpRoutesInternalServerError) Error() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesInternalServerError  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesInternalServerError %s", 500, payload)
 }
 
 func (o *GetBgpRoutesInternalServerError) String() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesInternalServerError  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesInternalServerError %s", 500, payload)
 }
 
 func (o *GetBgpRoutesInternalServerError) GetPayload() models.Error {
@@ -174,7 +180,7 @@ func (o *GetBgpRoutesInternalServerError) GetPayload() models.Error {
 func (o *GetBgpRoutesInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -226,11 +232,13 @@ func (o *GetBgpRoutesDisabled) Code() int {
 }
 
 func (o *GetBgpRoutesDisabled) Error() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesDisabled  %+v", 501, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesDisabled %s", 501, payload)
 }
 
 func (o *GetBgpRoutesDisabled) String() string {
-	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesDisabled  %+v", 501, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /bgp/routes][%d] getBgpRoutesDisabled %s", 501, payload)
 }
 
 func (o *GetBgpRoutesDisabled) GetPayload() models.Error {
@@ -240,7 +248,7 @@ func (o *GetBgpRoutesDisabled) GetPayload() models.Error {
 func (o *GetBgpRoutesDisabled) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

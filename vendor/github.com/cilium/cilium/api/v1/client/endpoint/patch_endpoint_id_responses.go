@@ -9,6 +9,8 @@ package endpoint
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type PatchEndpointIDReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *PatchEndpointIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *PatchEndpointIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewPatchEndpointIDOK()
@@ -111,11 +113,11 @@ func (o *PatchEndpointIDOK) Code() int {
 }
 
 func (o *PatchEndpointIDOK) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdOK ", 200)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdOK", 200)
 }
 
 func (o *PatchEndpointIDOK) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdOK ", 200)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdOK", 200)
 }
 
 func (o *PatchEndpointIDOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -168,11 +170,13 @@ func (o *PatchEndpointIDInvalid) Code() int {
 }
 
 func (o *PatchEndpointIDInvalid) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdInvalid  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdInvalid %s", 400, payload)
 }
 
 func (o *PatchEndpointIDInvalid) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdInvalid  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdInvalid %s", 400, payload)
 }
 
 func (o *PatchEndpointIDInvalid) GetPayload() models.Error {
@@ -182,7 +186,7 @@ func (o *PatchEndpointIDInvalid) GetPayload() models.Error {
 func (o *PatchEndpointIDInvalid) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -233,11 +237,11 @@ func (o *PatchEndpointIDForbidden) Code() int {
 }
 
 func (o *PatchEndpointIDForbidden) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdForbidden ", 403)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdForbidden", 403)
 }
 
 func (o *PatchEndpointIDForbidden) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdForbidden ", 403)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdForbidden", 403)
 }
 
 func (o *PatchEndpointIDForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -289,11 +293,11 @@ func (o *PatchEndpointIDNotFound) Code() int {
 }
 
 func (o *PatchEndpointIDNotFound) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdNotFound ", 404)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdNotFound", 404)
 }
 
 func (o *PatchEndpointIDNotFound) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdNotFound ", 404)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdNotFound", 404)
 }
 
 func (o *PatchEndpointIDNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -345,11 +349,11 @@ func (o *PatchEndpointIDTooManyRequests) Code() int {
 }
 
 func (o *PatchEndpointIDTooManyRequests) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdTooManyRequests ", 429)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdTooManyRequests", 429)
 }
 
 func (o *PatchEndpointIDTooManyRequests) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdTooManyRequests ", 429)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdTooManyRequests", 429)
 }
 
 func (o *PatchEndpointIDTooManyRequests) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -402,11 +406,13 @@ func (o *PatchEndpointIDFailed) Code() int {
 }
 
 func (o *PatchEndpointIDFailed) Error() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdFailed  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdFailed %s", 500, payload)
 }
 
 func (o *PatchEndpointIDFailed) String() string {
-	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdFailed  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /endpoint/{id}][%d] patchEndpointIdFailed %s", 500, payload)
 }
 
 func (o *PatchEndpointIDFailed) GetPayload() models.Error {
@@ -416,7 +422,7 @@ func (o *PatchEndpointIDFailed) GetPayload() models.Error {
 func (o *PatchEndpointIDFailed) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

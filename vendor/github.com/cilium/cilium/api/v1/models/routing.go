@@ -26,11 +26,11 @@ import (
 type Routing struct {
 
 	// Datapath routing mode for cross-cluster connectivity
-	// Enum: [Native Tunnel]
+	// Enum: ["Native","Tunnel"]
 	InterHostRoutingMode string `json:"inter-host-routing-mode,omitempty"`
 
 	// Datapath routing mode for connectivity within the host
-	// Enum: [BPF Legacy]
+	// Enum: ["BPF","Legacy"]
 	IntraHostRoutingMode string `json:"intra-host-routing-mode,omitempty"`
 
 	// Tunnel protocol in use for cross-cluster connectivity
@@ -55,7 +55,7 @@ func (m *Routing) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-var routingTypeInterHostRoutingModePropEnum []interface{}
+var routingTypeInterHostRoutingModePropEnum []any
 
 func init() {
 	var res []string
@@ -97,7 +97,7 @@ func (m *Routing) validateInterHostRoutingMode(formats strfmt.Registry) error {
 	return nil
 }
 
-var routingTypeIntraHostRoutingModePropEnum []interface{}
+var routingTypeIntraHostRoutingModePropEnum []any
 
 func init() {
 	var res []string

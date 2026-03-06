@@ -9,6 +9,8 @@ package service
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type PutServiceIDReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *PutServiceIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *PutServiceIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewPutServiceIDOK()
@@ -117,11 +119,11 @@ func (o *PutServiceIDOK) Code() int {
 }
 
 func (o *PutServiceIDOK) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdOK ", 200)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdOK", 200)
 }
 
 func (o *PutServiceIDOK) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdOK ", 200)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdOK", 200)
 }
 
 func (o *PutServiceIDOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -173,11 +175,11 @@ func (o *PutServiceIDCreated) Code() int {
 }
 
 func (o *PutServiceIDCreated) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdCreated ", 201)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdCreated", 201)
 }
 
 func (o *PutServiceIDCreated) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdCreated ", 201)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdCreated", 201)
 }
 
 func (o *PutServiceIDCreated) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -229,11 +231,11 @@ func (o *PutServiceIDForbidden) Code() int {
 }
 
 func (o *PutServiceIDForbidden) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdForbidden ", 403)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdForbidden", 403)
 }
 
 func (o *PutServiceIDForbidden) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdForbidden ", 403)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdForbidden", 403)
 }
 
 func (o *PutServiceIDForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -286,11 +288,13 @@ func (o *PutServiceIDInvalidFrontend) Code() int {
 }
 
 func (o *PutServiceIDInvalidFrontend) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidFrontend  %+v", 460, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidFrontend %s", 460, payload)
 }
 
 func (o *PutServiceIDInvalidFrontend) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidFrontend  %+v", 460, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidFrontend %s", 460, payload)
 }
 
 func (o *PutServiceIDInvalidFrontend) GetPayload() models.Error {
@@ -300,7 +304,7 @@ func (o *PutServiceIDInvalidFrontend) GetPayload() models.Error {
 func (o *PutServiceIDInvalidFrontend) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -352,11 +356,13 @@ func (o *PutServiceIDInvalidBackend) Code() int {
 }
 
 func (o *PutServiceIDInvalidBackend) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidBackend  %+v", 461, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidBackend %s", 461, payload)
 }
 
 func (o *PutServiceIDInvalidBackend) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidBackend  %+v", 461, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdInvalidBackend %s", 461, payload)
 }
 
 func (o *PutServiceIDInvalidBackend) GetPayload() models.Error {
@@ -366,7 +372,7 @@ func (o *PutServiceIDInvalidBackend) GetPayload() models.Error {
 func (o *PutServiceIDInvalidBackend) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -418,11 +424,13 @@ func (o *PutServiceIDFailure) Code() int {
 }
 
 func (o *PutServiceIDFailure) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdFailure %s", 500, payload)
 }
 
 func (o *PutServiceIDFailure) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdFailure %s", 500, payload)
 }
 
 func (o *PutServiceIDFailure) GetPayload() models.Error {
@@ -432,7 +440,7 @@ func (o *PutServiceIDFailure) GetPayload() models.Error {
 func (o *PutServiceIDFailure) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -484,11 +492,13 @@ func (o *PutServiceIDUpdateBackendFailure) Code() int {
 }
 
 func (o *PutServiceIDUpdateBackendFailure) Error() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdUpdateBackendFailure  %+v", 501, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdUpdateBackendFailure %s", 501, payload)
 }
 
 func (o *PutServiceIDUpdateBackendFailure) String() string {
-	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdUpdateBackendFailure  %+v", 501, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /service/{id}][%d] putServiceIdUpdateBackendFailure %s", 501, payload)
 }
 
 func (o *PutServiceIDUpdateBackendFailure) GetPayload() models.Error {
@@ -498,7 +508,7 @@ func (o *PutServiceIDUpdateBackendFailure) GetPayload() models.Error {
 func (o *PutServiceIDUpdateBackendFailure) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

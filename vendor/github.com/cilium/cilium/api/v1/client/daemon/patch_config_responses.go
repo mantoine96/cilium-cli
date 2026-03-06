@@ -9,6 +9,8 @@ package daemon
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type PatchConfigReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *PatchConfigReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *PatchConfigReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewPatchConfigOK()
@@ -99,11 +101,11 @@ func (o *PatchConfigOK) Code() int {
 }
 
 func (o *PatchConfigOK) Error() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigOK ", 200)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigOK", 200)
 }
 
 func (o *PatchConfigOK) String() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigOK ", 200)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigOK", 200)
 }
 
 func (o *PatchConfigOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -156,11 +158,13 @@ func (o *PatchConfigBadRequest) Code() int {
 }
 
 func (o *PatchConfigBadRequest) Error() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigBadRequest  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigBadRequest %s", 400, payload)
 }
 
 func (o *PatchConfigBadRequest) String() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigBadRequest  %+v", 400, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigBadRequest %s", 400, payload)
 }
 
 func (o *PatchConfigBadRequest) GetPayload() models.Error {
@@ -170,7 +174,7 @@ func (o *PatchConfigBadRequest) GetPayload() models.Error {
 func (o *PatchConfigBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -221,11 +225,11 @@ func (o *PatchConfigForbidden) Code() int {
 }
 
 func (o *PatchConfigForbidden) Error() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigForbidden ", 403)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigForbidden", 403)
 }
 
 func (o *PatchConfigForbidden) String() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigForbidden ", 403)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigForbidden", 403)
 }
 
 func (o *PatchConfigForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -278,11 +282,13 @@ func (o *PatchConfigFailure) Code() int {
 }
 
 func (o *PatchConfigFailure) Error() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigFailure %s", 500, payload)
 }
 
 func (o *PatchConfigFailure) String() string {
-	return fmt.Sprintf("[PATCH /config][%d] patchConfigFailure  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PATCH /config][%d] patchConfigFailure %s", 500, payload)
 }
 
 func (o *PatchConfigFailure) GetPayload() models.Error {
@@ -292,7 +298,7 @@ func (o *PatchConfigFailure) GetPayload() models.Error {
 func (o *PatchConfigFailure) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

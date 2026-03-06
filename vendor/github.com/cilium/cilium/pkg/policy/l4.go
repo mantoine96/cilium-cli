@@ -7,14 +7,21 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math/bits"
 	"sort"
 	"strconv"
+	"strings"
 	"sync/atomic"
+	"testing"
 
 	cilium "github.com/cilium/proxy/go/cilium/api"
+	"github.com/cilium/proxy/pkg/policy/api/kafka"
+
 	"github.com/sirupsen/logrus"
 
 	"github.com/cilium/cilium/api/v1/models"
+	"github.com/cilium/cilium/pkg/container/bitlpm"
+	"github.com/cilium/cilium/pkg/endpoint/regeneration"
 	"github.com/cilium/cilium/pkg/iana"
 	"github.com/cilium/cilium/pkg/identity"
 	"github.com/cilium/cilium/pkg/labels"
@@ -55,8 +62,9 @@ func (l4rule *PerSelectorPolicy) covers(l3l4rule *PerSelectorPolicy) bool {
 	if l3l4IsRedirect && !l4OnlyIsRedirect {
 		// Can not skip if l3l4-rule is redirect while l4-only is not
 		return false
-	} else if l3l4IsRedirect && l4OnlyIsRedirect && l3l4rule.Listener != l4rule.Listener {
-		// L3l4 rule has a different listener, it can not be skipped
+	} else if l3l4IsRedirect && l4OnlyIsRedirect &&
+		(l3l4rule.Listener != l4rule.Listener || l3l4rule.Priority != l4rule.Priority) {
+		// L3l4 rule has a different listener or priority, it can not be skipped
 		return false
 	}
 
@@ -92,6 +100,11 @@ func (t *TLSContext) MarshalJSON() ([]byte, error) {
 		redacted.PrivateKey = "[redacted]"
 	}
 	return json.Marshal(&redacted)
+}
+
+func (t *TLSContext) String() string {
+	data, _ := t.MarshalJSON()
+	return string(data)
 }
 
 type StringSet map[string]struct{}
@@ -423,6 +436,91 @@ func (a L7ParserType) Merge(b L7ParserType) (L7ParserType, error) {
 	return ParserTypeNone, fmt.Errorf("cannot merge conflicting L7 parsers (%s/%s)", a, b)
 }
 
+// hasWildcard checks if the L7Rules contains a wildcard rule for the given parser type.
+func hasWildcard(rules *api.L7Rules, parserType L7ParserType) bool {
+	if rules == nil {
+		return false
+	}
+
+	switch {
+	case parserType == ParserTypeDNS:
+		for _, rule := range rules.DNS {
+			if rule.MatchPattern == "*" {
+				return true
+			}
+		}
+	case parserType == ParserTypeHTTP:
+		for _, rule := range rules.HTTP {
+			if rule.Path == "" && rule.Method == "" && rule.Host == "" &&
+				len(rule.Headers) == 0 && len(rule.HeaderMatches) == 0 {
+				return true
+			}
+		}
+	case parserType == ParserTypeKafka:
+		for _, rule := range rules.Kafka {
+			if rule.Topic == "" {
+				return true
+			}
+		}
+	case rules.L7Proto != "":
+		// For custom L7 rules
+		for _, rule := range rules.L7 {
+			if len(rule) == 0 {
+				return true
+			}
+		}
+	default:
+		// Unsupported parser type
+	}
+
+	return false
+}
+
+// addWildcard adds a wildcard rule to the L7Rules for the given parser type.
+// It returns a copy of the rules with the wildcard rule added.
+func addWildcard(rules *api.L7Rules, parserType L7ParserType) *api.L7Rules {
+	rulesCopy := *rules
+	result := &rulesCopy
+
+	switch {
+	case parserType == ParserTypeDNS:
+		if len(rules.DNS) > 0 {
+			result.DNS = append(result.DNS, api.PortRuleDNS{MatchPattern: "*"})
+		}
+	case parserType == ParserTypeHTTP:
+		if len(rules.HTTP) > 0 {
+			result.HTTP = append(result.HTTP, api.PortRuleHTTP{})
+		}
+	case parserType == ParserTypeKafka:
+		if len(rules.Kafka) > 0 {
+			result.Kafka = append(result.Kafka, kafka.PortRule{})
+		}
+	case rules.L7Proto != "":
+		// For custom L7 rules with L7Proto
+		if len(rules.L7) > 0 {
+			result.L7 = append(result.L7, api.PortRuleL7{})
+		}
+	default:
+		// Unsupported parser type
+	}
+
+	return result
+}
+
+// ensureWildcard ensures that the L7Rules contains a wildcard rule for the given parser type.
+// It returns a copy of the rules with the wildcard rule added if it wasn't already present.
+func ensureWildcard(rules *api.L7Rules, parserType L7ParserType) *api.L7Rules {
+	if rules == nil {
+		return nil
+	}
+
+	if hasWildcard(rules, parserType) {
+		return rules
+	}
+
+	return addWildcard(rules, parserType)
+}
+
 // L4Filter represents the policy (allowed remote sources / destinations of
 // traffic) that applies at a specific L4 port/protocol combination (including
 // all ports and protocols), at either ingress or egress. The policy here is
@@ -498,6 +596,31 @@ func (l4 *L4Filter) GetPort() uint16 {
 	return l4.Port
 }
 
+// Equals returns true if two L4Filters are equal
+func (l4 *L4Filter) Equals(_ *testing.T, bL4 *L4Filter) bool {
+	if l4.Port == bL4.Port &&
+		l4.EndPort == bL4.EndPort &&
+		l4.PortName == bL4.PortName &&
+		l4.Protocol == bL4.Protocol &&
+		l4.Ingress == bL4.Ingress &&
+		l4.L7Parser == bL4.L7Parser &&
+		l4.wildcard == bL4.wildcard {
+
+		if len(l4.PerSelectorPolicies) != len(bL4.PerSelectorPolicies) {
+			return false
+		}
+		for k, v := range l4.PerSelectorPolicies {
+			bV, ok := bL4.PerSelectorPolicies[k]
+			if !ok || !bV.Equal(v) {
+				return false
+			}
+
+		}
+		return true
+	}
+	return false
+}
+
 // ChangeState allows caller to revert changes made by (multiple) toMapState call(s)
 type ChangeState struct {
 	Adds    Keys                  // Added or modified keys, if not nil
@@ -557,9 +680,10 @@ func (l4 *L4Filter) toMapState(p *EndpointPolicy, features policyFeatures, redir
 		wildcardRule = l4.PerSelectorPolicies[l4.wildcard]
 	}
 
+	isL4Wildcard := (l4.Port != 0 || l4.PortName != "") && l4.wildcard != nil
 	for cs, currentRule := range l4.PerSelectorPolicies {
 		// have wildcard and this is an L3L4 key?
-		isL3L4withWildcardPresent := (l4.Port != 0 || l4.PortName != "") && l4.wildcard != nil && cs != l4.wildcard
+		isL3L4withWildcardPresent := isL4Wildcard && cs != l4.wildcard
 
 		if isL3L4withWildcardPresent && wildcardRule.covers(currentRule) {
 			logger.WithField(logfields.EndpointSelector, cs).Debug("ToMapState: Skipping L3/L4 key due to existing L4-only key")
@@ -569,6 +693,7 @@ func (l4 *L4Filter) toMapState(p *EndpointPolicy, features policyFeatures, redir
 		isDenyRule := currentRule != nil && currentRule.IsDeny
 		isRedirect := currentRule.IsRedirect()
 		listener := currentRule.GetListener()
+		priority := currentRule.GetPriority()
 		if !isDenyRule && isL3L4withWildcardPresent && !isRedirect {
 			// Inherit the redirect status from the wildcard rule.
 			// This is now needed as 'covers()' can pass non-redirect L3L4 rules
@@ -577,6 +702,7 @@ func (l4 *L4Filter) toMapState(p *EndpointPolicy, features policyFeatures, redir
 			// L4-only rule.
 			isRedirect = wildcardRule.IsRedirect()
 			listener = wildcardRule.GetListener()
+			priority = wildcardRule.GetPriority()
 		}
 		hasAuth, authType := currentRule.GetAuthType()
 		var proxyPort uint16
@@ -592,7 +718,7 @@ func (l4 *L4Filter) toMapState(p *EndpointPolicy, features policyFeatures, redir
 				continue
 			}
 		}
-		entry := NewMapStateEntry(cs, l4.RuleOrigin[cs], proxyPort, currentRule.GetListener(), currentRule.GetPriority(), isDenyRule, hasAuth, authType)
+		entry := NewMapStateEntry(cs, l4.RuleOrigin[cs], proxyPort, listener, priority, isDenyRule, hasAuth, authType)
 
 		if cs.IsWildcard() {
 			for _, keyToAdd := range keysToAdd {
@@ -877,7 +1003,28 @@ func createL4Filter(policyCtx PolicyContext, peerEndpoints api.EndpointSelectorS
 	}
 
 	if l4.L7Parser != ParserTypeNone || auth != nil || policyCtx.IsDeny() {
-		l4.PerSelectorPolicies.addPolicyForSelector(rules, terminatingTLS, originatingTLS, auth, policyCtx.IsDeny(), sni, listener, priority)
+		modifiedRules := rules
+
+		// If we have L7 rules and default deny is disabled (EnableDefaultDeny=false), we should ensure those rules
+		// don't cause other L7 traffic to be denied.
+		// Special handling for L7 rules is applied when:
+		// 1. We have L7 rules
+		// 2. Default deny is disabled for this direction
+		// 3. This is a positive policy (not a deny policy)
+		hasL7Rules := !rules.IsEmpty()
+		isDefaultDenyDisabled := (ingress && !policyCtx.DefaultDenyIngress()) || (!ingress && !policyCtx.DefaultDenyEgress())
+		isAllowPolicy := !policyCtx.IsDeny()
+
+		if hasL7Rules && isDefaultDenyDisabled && isAllowPolicy {
+			log.WithFields(logrus.Fields{
+				logfields.L7Parser: l4.L7Parser,
+				logfields.Ingress:  ingress,
+			}).Debug("Adding wildcard L7 rules for default-allow policy")
+
+			modifiedRules = ensureWildcard(rules, l4.L7Parser)
+		}
+
+		l4.PerSelectorPolicies.addPolicyForSelector(modifiedRules, terminatingTLS, originatingTLS, auth, policyCtx.IsDeny(), sni, listener, priority)
 	}
 
 	for cs := range l4.PerSelectorPolicies {
@@ -1061,10 +1208,9 @@ func addL4Filter(policyCtx PolicyContext,
 	filterToMerge *L4Filter,
 	ruleLabels labels.LabelArray) error {
 
-	key := p.Port + "/" + string(proto)
-	existingFilter, ok := resMap[key]
-	if !ok {
-		resMap[key] = filterToMerge
+	existingFilter := resMap.ExactLookup(p.Port, uint16(p.EndPort), string(proto))
+	if existingFilter == nil {
+		resMap.Upsert(p.Port, uint16(p.EndPort), string(proto), filterToMerge)
 		return nil
 	}
 
@@ -1084,13 +1230,285 @@ func addL4Filter(policyCtx PolicyContext,
 		}
 	}
 
-	resMap[key] = existingFilter
+	resMap.Upsert(p.Port, uint16(p.EndPort), string(proto), existingFilter)
 	return nil
 }
 
-// L4PolicyMap is a list of L4 filters indexable by protocol/port
-// key format: "port/proto"
-type L4PolicyMap map[string]*L4Filter
+// L4PolicyMap is a list of L4 filters indexable by port/endport/protocol
+type L4PolicyMap interface {
+	Upsert(port string, endPort uint16, protocol string, l4 *L4Filter)
+	Delete(port string, endPort uint16, protocol string)
+	ExactLookup(port string, endPort uint16, protocol string) *L4Filter
+	MatchesLabels(port, protocol string, labels labels.LabelArray) (match, isDeny bool)
+	Detach(selectorCache *SelectorCache)
+	IngressCoversContext(ctx *SearchContext) api.Decision
+	EgressCoversContext(ctx *SearchContext) api.Decision
+	ForEach(func(l4 *L4Filter) bool)
+	Equals(t *testing.T, bMap L4PolicyMap) bool
+	Diff(t *testing.T, expectedMap L4PolicyMap) string
+	Len() int
+}
+
+// NewL4PolicyMap creates an new L4PolicMap.
+func NewL4PolicyMap() L4PolicyMap {
+	return &l4PolicyMap{
+		namedPortMap: make(map[string]*L4Filter),
+		rangePortMap: bitlpm.NewUintTrie[uint32, map[portProtoKey]*L4Filter](),
+	}
+}
+
+// NewL4PolicyMapWithValues creates an new L4PolicMap, with an initial
+// set of values. The initMap argument does not support port ranges.
+func NewL4PolicyMapWithValues(initMap map[string]*L4Filter) L4PolicyMap {
+	l4M := &l4PolicyMap{
+		namedPortMap: make(map[string]*L4Filter),
+		rangePortMap: bitlpm.NewUintTrie[uint32, map[portProtoKey]*L4Filter](),
+	}
+	for k, v := range initMap {
+		portProtoSlice := strings.Split(k, "/")
+		if len(portProtoSlice) < 2 {
+			continue
+		}
+		l4M.Upsert(portProtoSlice[0], 0, portProtoSlice[1], v)
+	}
+	return l4M
+}
+
+type portProtoKey struct {
+	port, endPort uint16
+	proto         uint8
+}
+
+// l4PolicyMap is the implementation of L4PolicyMap
+type l4PolicyMap struct {
+	// namedPortMap represents the named ports (a Kubernetes feature)
+	// that map to an L4Filter. They must be tracked at the selection
+	// level, because they can only be resolved at the endpoint/identity
+	// level. Named ports cannot have ranges.
+	namedPortMap map[string]*L4Filter
+	// rangePortMap has to keep a map of L4Filters rather than
+	// a single L4Filter reference so that the l4PolicyMap does
+	// not merge L4Filter that are not the same port range, but
+	// share an overlapping range in the trie.
+	rangePortMap *bitlpm.UintTrie[uint32, map[portProtoKey]*L4Filter]
+	// rangeMapLen counts the number of unique L4Filters in
+	// the rangePortMap. It must be tracked separately from
+	// rangePortMap as L4Filters are split up when
+	// the port range length is not a power of two.
+	rangeMapLen int
+}
+
+func parsePortProtocol(port, protocol string) (uint16, uint8) {
+	// These string values have been validated many times
+	// over at this point.
+	prt, _ := strconv.ParseUint(port, 10, 16)
+	proto, _ := u8proto.ParseProtocol(protocol)
+	return uint16(prt), uint8(proto)
+}
+
+// makePolicyMapKey creates a protocol-port uint32 with the
+// upper 16 bits containing the protocol and the lower 16
+// bits containing the port.
+func makePolicyMapKey(port, mask uint16, proto uint8) uint32 {
+	return (uint32(proto) << 16) | uint32(port&mask)
+}
+
+// Upsert L4Filter adds an L4Filter indexed by protocol/port-endPort.
+func (l4M *l4PolicyMap) Upsert(port string, endPort uint16, protocol string, l4 *L4Filter) {
+	if iana.IsSvcName(port) {
+		l4M.namedPortMap[port+"/"+protocol] = l4
+		return
+	}
+
+	portU, protoU := parsePortProtocol(port, protocol)
+	ppK := portProtoKey{
+		port:    portU,
+		endPort: endPort,
+		proto:   protoU,
+	}
+	var upsertHappened bool
+	for _, mp := range PortRangeToMaskedPorts(portU, endPort) {
+		k := makePolicyMapKey(mp.port, mp.mask, protoU)
+		prefix := 32 - uint(bits.TrailingZeros16(mp.mask))
+		portProtoMap, ok := l4M.rangePortMap.ExactLookup(prefix, k)
+		if !ok {
+			portProtoMap = make(map[portProtoKey]*L4Filter)
+			l4M.rangePortMap.Upsert(prefix, k, portProtoMap)
+		}
+		if !upsertHappened {
+			if _, ok := portProtoMap[ppK]; !ok {
+				l4M.rangeMapLen += 1
+				upsertHappened = true
+			}
+		}
+		portProtoMap[ppK] = l4
+	}
+}
+
+// Delete an L4Filter from the index by protocol/port-endPort
+func (l4M *l4PolicyMap) Delete(port string, endPort uint16, protocol string) {
+	if iana.IsSvcName(port) {
+		delete(l4M.namedPortMap, port+"/"+protocol)
+		return
+	}
+
+	portU, protoU := parsePortProtocol(port, protocol)
+	ppK := portProtoKey{
+		port:    portU,
+		endPort: endPort,
+		proto:   protoU,
+	}
+	var deleteHappened bool
+	for _, mp := range PortRangeToMaskedPorts(portU, endPort) {
+		k := makePolicyMapKey(mp.port, mp.mask, protoU)
+		prefix := 32 - uint(bits.TrailingZeros16(mp.mask))
+		portProtoMap, ok := l4M.rangePortMap.ExactLookup(prefix, k)
+		if !ok {
+			return
+		}
+		if _, ok := portProtoMap[ppK]; ok {
+			delete(portProtoMap, ppK)
+			if !deleteHappened {
+				l4M.rangeMapLen -= 1
+				deleteHappened = true
+			}
+		}
+		if len(portProtoMap) == 0 {
+			l4M.rangePortMap.Delete(prefix, k)
+		}
+	}
+}
+
+// ExactLookup looks up an L4Filter by protocol/port-endPort and looks for an exact match.
+func (l4M *l4PolicyMap) ExactLookup(port string, endPort uint16, protocol string) *L4Filter {
+	if iana.IsSvcName(port) {
+		return l4M.namedPortMap[port+"/"+protocol]
+	}
+
+	portU, protoU := parsePortProtocol(port, protocol)
+	ppK := portProtoKey{
+		port:    portU,
+		endPort: endPort,
+		proto:   protoU,
+	}
+	for _, mp := range PortRangeToMaskedPorts(portU, endPort) {
+		k := makePolicyMapKey(mp.port, mp.mask, protoU)
+		prefix := 32 - uint(bits.TrailingZeros16(mp.mask))
+		portProtoMap, ok := l4M.rangePortMap.ExactLookup(prefix, k)
+		if !ok {
+			return nil
+		}
+		if l4, ok := portProtoMap[ppK]; ok {
+			return l4
+		}
+	}
+	return nil
+}
+
+// MatchesLabels checks if a given port, protocol, and labels matches
+// any Rule in the L4PolicyMap.
+func (l4M *l4PolicyMap) MatchesLabels(port, protocol string, labels labels.LabelArray) (match, isDeny bool) {
+	if iana.IsSvcName(port) {
+		l4 := l4M.namedPortMap[port+"/"+protocol]
+		if l4 != nil {
+			return l4.matchesLabels(labels)
+		}
+		return
+	}
+
+	portU, protoU := parsePortProtocol(port, protocol)
+	l4PortProtoKeys := make(map[portProtoKey]struct{})
+	l4M.rangePortMap.Ancestors(32, makePolicyMapKey(portU, 0xffff, protoU),
+		func(_ uint, _ uint32, portProtoMap map[portProtoKey]*L4Filter) bool {
+			for k, v := range portProtoMap {
+				if _, ok := l4PortProtoKeys[k]; !ok {
+					match, isDeny = v.matchesLabels(labels)
+					if isDeny {
+						return false
+					}
+				}
+			}
+			return true
+		})
+	return
+}
+
+// ForEach iterates over all L4Filters in the l4PolicyMap.
+func (l4M *l4PolicyMap) ForEach(fn func(l4 *L4Filter) bool) {
+	for _, f := range l4M.namedPortMap {
+		fn(f)
+	}
+	l4PortProtoKeys := make(map[portProtoKey]struct{})
+	l4M.rangePortMap.ForEach(func(prefix uint, key uint32, portPortoMap map[portProtoKey]*L4Filter) bool {
+		for k, v := range portPortoMap {
+			// We check for redundant L4Filters, because we split them apart in the index.
+			if _, ok := l4PortProtoKeys[k]; !ok {
+				fn(v)
+				l4PortProtoKeys[k] = struct{}{}
+			}
+		}
+		return true
+	})
+}
+
+// Equals returns true if both L4PolicyMaps are equal.
+func (l4M *l4PolicyMap) Equals(_ *testing.T, bMap L4PolicyMap) bool {
+	if l4M.Len() != bMap.Len() {
+		return false
+	}
+	equal := true
+	l4M.ForEach(func(l4 *L4Filter) bool {
+		port := l4.PortName
+		if len(port) == 0 {
+			port = fmt.Sprintf("%d", l4.Port)
+		}
+		l4B := bMap.ExactLookup(port, l4.EndPort, string(l4.Protocol))
+		equal = l4.Equals(nil, l4B)
+		return equal
+	})
+	return equal
+}
+
+// Diff returns the difference between to L4PolicyMaps.
+func (l4M *l4PolicyMap) Diff(_ *testing.T, expected L4PolicyMap) (res string) {
+	res += "Missing (-), Unexpected (+):\n"
+	expected.ForEach(func(eV *L4Filter) bool {
+		port := eV.PortName
+		if len(port) == 0 {
+			port = fmt.Sprintf("%d", eV.Port)
+		}
+		oV := l4M.ExactLookup(port, eV.Port, string(eV.Protocol))
+		if oV != nil {
+			if !eV.Equals(nil, oV) {
+				res += "- " + eV.String() + "\n"
+				res += "+ " + oV.String() + "\n"
+			}
+		} else {
+			res += "- " + eV.String() + "\n"
+		}
+		return true
+	})
+	l4M.ForEach(func(oV *L4Filter) bool {
+		port := oV.PortName
+		if len(port) == 0 {
+			port = fmt.Sprintf("%d", oV.Port)
+		}
+		eV := expected.ExactLookup(port, oV.Port, string(oV.Protocol))
+		if eV == nil {
+			res += "+ " + oV.String() + "\n"
+		}
+		return true
+	})
+	return
+}
+
+// Len returns the number of entries in the map.
+func (l4M *l4PolicyMap) Len() int {
+	if l4M == nil {
+		return 0
+	}
+	return len(l4M.namedPortMap) + l4M.rangeMapLen
+}
 
 type policyFeatures uint8
 
@@ -1118,7 +1536,7 @@ type L4DirectionPolicy struct {
 
 func newL4DirectionPolicy() L4DirectionPolicy {
 	return L4DirectionPolicy{
-		PortRules: L4PolicyMap{},
+		PortRules: NewL4PolicyMap(),
 	}
 }
 
@@ -1130,10 +1548,11 @@ func (l4 L4DirectionPolicy) Detach(selectorCache *SelectorCache) {
 }
 
 // detach is used directly from tracing and testing functions
-func (l4 L4PolicyMap) Detach(selectorCache *SelectorCache) {
-	for _, f := range l4 {
-		f.detach(selectorCache)
-	}
+func (l4M *l4PolicyMap) Detach(selectorCache *SelectorCache) {
+	l4M.ForEach(func(l4 *L4Filter) bool {
+		l4.detach(selectorCache)
+		return true
+	})
 }
 
 // Attach makes all the L4Filters to point back to the L4Policy that contains them.
@@ -1142,10 +1561,11 @@ func (l4 L4PolicyMap) Detach(selectorCache *SelectorCache) {
 func (l4 *L4DirectionPolicy) attach(ctx PolicyContext, l4Policy *L4Policy) redirectTypes {
 	var redirectTypes redirectTypes
 	var features policyFeatures
-	for _, f := range l4.PortRules {
+	l4.PortRules.ForEach(func(f *L4Filter) bool {
 		features |= f.attach(ctx, l4Policy)
 		redirectTypes |= f.redirectType()
-	}
+		return true
+	})
 	l4.features = features
 	return redirectTypes
 }
@@ -1163,14 +1583,14 @@ func (l4 *L4DirectionPolicy) attach(ctx PolicyContext, l4Policy *L4Policy) redir
 // Otherwise, returns api.Allowed.
 //
 // Note: Only used for policy tracing
-func (l4 L4PolicyMap) containsAllL3L4(labels labels.LabelArray, ports []*models.Port) api.Decision {
-	if len(l4) == 0 {
+func (l4M *l4PolicyMap) containsAllL3L4(labels labels.LabelArray, ports []*models.Port) api.Decision {
+	if l4M.Len() == 0 {
 		return api.Allowed
 	}
 
 	// Check L3-only filters first.
-	filter, match := l4[api.PortProtocolAny]
-	if match {
+	filter := l4M.ExactLookup("0", 0, "ANY")
+	if filter != nil {
 
 		matches, isDeny := filter.matchesLabels(labels)
 		switch {
@@ -1187,37 +1607,16 @@ func (l4 L4PolicyMap) containsAllL3L4(labels labels.LabelArray, ports []*models.
 			portStr = strconv.FormatUint(uint64(l4Ctx.Port), 10)
 		}
 		lwrProtocol := l4Ctx.Protocol
-		var isUDPDeny, isTCPDeny, isSCTPDeny bool
 		switch lwrProtocol {
 		case "", models.PortProtocolANY:
-			tcpPort := portStr + "/TCP"
-			tcpFilter, tcpmatch := l4[tcpPort]
-			if tcpmatch {
-				tcpmatch, isTCPDeny = tcpFilter.matchesLabels(labels)
-			}
-
-			udpPort := portStr + "/UDP"
-			udpFilter, udpmatch := l4[udpPort]
-			if udpmatch {
-				udpmatch, isUDPDeny = udpFilter.matchesLabels(labels)
-			}
-
-			sctpPort := portStr + "/SCTP"
-			sctpFilter, sctpmatch := l4[sctpPort]
-			if sctpmatch {
-				sctpmatch, isSCTPDeny = sctpFilter.matchesLabels(labels)
-			}
-
+			tcpmatch, isTCPDeny := l4M.MatchesLabels(portStr, "TCP", labels)
+			udpmatch, isUDPDeny := l4M.MatchesLabels(portStr, "UDP", labels)
+			sctpmatch, isSCTPDeny := l4M.MatchesLabels(portStr, "SCTP", labels)
 			if (!tcpmatch && !udpmatch && !sctpmatch) || (isTCPDeny && isUDPDeny && isSCTPDeny) {
 				return api.Denied
 			}
 		default:
-			port := portStr + "/" + lwrProtocol
-			filter, match := l4[port]
-			if !match {
-				return api.Denied
-			}
-			matches, isDeny := filter.matchesLabels(labels)
+			matches, isDeny := l4M.MatchesLabels(portStr, lwrProtocol, labels)
 			if !matches || isDeny {
 				return api.Denied
 			}
@@ -1270,11 +1669,17 @@ func (l4 *L4Policy) insertUser(user *EndpointPolicy) {
 	// In the case of an policy update it is possible that an
 	// endpoint has started regeneration before the policy was
 	// updated, and that the policy was updated before the said
-	// endpoint reached this point. In this case the endpoint's
-	// policy is going to be recomputed soon after and we do
-	// nothing here.
+	// endpoint reached this point. In this case, we need to
+	// ensure that the endpoint will be regenerated at least once
+	// afterward. This to ensure it doesn't get stuck with a
+	// detached policy.
 	if l4.users != nil {
 		l4.users[user] = struct{}{}
+	} else {
+		go user.PolicyOwner.RegenerateIfAlive(&regeneration.ExternalRegenerationMetadata{
+			Reason:            "selector policy has changed because of another endpoint with the same identity",
+			RegenerationLevel: regeneration.RegenerateWithoutDatapath,
+		})
 	}
 
 	l4.mutex.Unlock()
@@ -1383,15 +1788,30 @@ func (l4Policy *L4Policy) AccumulateMapChanges(l4 *L4Filter, cs CachedSelector, 
 
 // Detach makes the L4Policy ready for garbage collection, removing
 // circular pointer references.
+// The endpointID argument is only necessary if isDelete is false.
+// It ensures that detach does not call a regeneration trigger on
+// the same endpoint that initiated a selector policy update.
 // Note that the L4Policy itself is not modified in any way, so that it may still
 // be used concurrently.
-func (l4 *L4Policy) Detach(selectorCache *SelectorCache) {
+func (l4 *L4Policy) detach(selectorCache *SelectorCache, isDelete bool, endpointID uint64) {
 	l4.Ingress.Detach(selectorCache)
 	l4.Egress.Detach(selectorCache)
 
 	l4.mutex.Lock()
+	defer l4.mutex.Unlock()
+	// If this detach is a delete there is no reason to initiate
+	// a regenerate.
+	if !isDelete {
+		for ePolicy := range l4.users {
+			if endpointID != ePolicy.PolicyOwner.GetID() {
+				go ePolicy.PolicyOwner.RegenerateIfAlive(&regeneration.ExternalRegenerationMetadata{
+					Reason:            "selector policy has changed because of another endpoint with the same identity",
+					RegenerationLevel: regeneration.RegenerateWithoutDatapath,
+				})
+			}
+		}
+	}
 	l4.users = nil
-	l4.mutex.Unlock()
 }
 
 // Attach makes all the L4Filters to point back to the L4Policy that contains them.
@@ -1406,16 +1826,16 @@ func (l4 *L4Policy) Attach(ctx PolicyContext) {
 // all `dPorts` and `labels`.
 //
 // Note: Only used for policy tracing
-func (l4 *L4PolicyMap) IngressCoversContext(ctx *SearchContext) api.Decision {
-	return l4.containsAllL3L4(ctx.From, ctx.DPorts)
+func (l4M *l4PolicyMap) IngressCoversContext(ctx *SearchContext) api.Decision {
+	return l4M.containsAllL3L4(ctx.From, ctx.DPorts)
 }
 
 // EgressCoversContext checks if the receiver's egress L4Policy contains
 // all `dPorts` and `labels`.
 //
 // Note: Only used for policy tracing
-func (l4 *L4PolicyMap) EgressCoversContext(ctx *SearchContext) api.Decision {
-	return l4.containsAllL3L4(ctx.To, ctx.DPorts)
+func (l4M *l4PolicyMap) EgressCoversContext(ctx *SearchContext) api.Decision {
+	return l4M.containsAllL3L4(ctx.To, ctx.DPorts)
 }
 
 // HasRedirect returns true if the L4 policy contains at least one port redirection
@@ -1439,7 +1859,7 @@ func (l4 *L4Policy) GetModel() *models.L4Policy {
 	}
 
 	ingress := []*models.PolicyRule{}
-	for _, v := range l4.Ingress.PortRules {
+	l4.Ingress.PortRules.ForEach(func(v *L4Filter) bool {
 		rulesBySelector := map[string][][]string{}
 		derivedFrom := labels.LabelArrayList{}
 		for sel, rules := range v.RuleOrigin {
@@ -1451,10 +1871,11 @@ func (l4 *L4Policy) GetModel() *models.L4Policy {
 			DerivedFromRules: derivedFrom.GetModel(),
 			RulesBySelector:  rulesBySelector,
 		})
-	}
+		return true
+	})
 
 	egress := []*models.PolicyRule{}
-	for _, v := range l4.Egress.PortRules {
+	l4.Egress.PortRules.ForEach(func(v *L4Filter) bool {
 		derivedFrom := labels.LabelArrayList{}
 		for _, rules := range v.RuleOrigin {
 			derivedFrom.MergeSorted(rules)
@@ -1463,7 +1884,8 @@ func (l4 *L4Policy) GetModel() *models.L4Policy {
 			Rule:             v.Marshal(),
 			DerivedFromRules: derivedFrom.GetModel(),
 		})
-	}
+		return true
+	})
 
 	return &models.L4Policy{
 		Ingress: ingress,

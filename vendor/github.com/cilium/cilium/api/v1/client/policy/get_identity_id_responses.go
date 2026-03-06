@@ -9,6 +9,8 @@ package policy
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetIdentityIDReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetIdentityIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetIdentityIDReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetIdentityIDOK()
@@ -106,11 +108,13 @@ func (o *GetIdentityIDOK) Code() int {
 }
 
 func (o *GetIdentityIDOK) Error() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdOK %s", 200, payload)
 }
 
 func (o *GetIdentityIDOK) String() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdOK %s", 200, payload)
 }
 
 func (o *GetIdentityIDOK) GetPayload() *models.Identity {
@@ -122,7 +126,7 @@ func (o *GetIdentityIDOK) readResponse(response runtime.ClientResponse, consumer
 	o.Payload = new(models.Identity)
 
 	// response payload
-	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -173,11 +177,11 @@ func (o *GetIdentityIDBadRequest) Code() int {
 }
 
 func (o *GetIdentityIDBadRequest) Error() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdBadRequest ", 400)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdBadRequest", 400)
 }
 
 func (o *GetIdentityIDBadRequest) String() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdBadRequest ", 400)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdBadRequest", 400)
 }
 
 func (o *GetIdentityIDBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -229,11 +233,11 @@ func (o *GetIdentityIDNotFound) Code() int {
 }
 
 func (o *GetIdentityIDNotFound) Error() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdNotFound ", 404)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdNotFound", 404)
 }
 
 func (o *GetIdentityIDNotFound) String() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdNotFound ", 404)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdNotFound", 404)
 }
 
 func (o *GetIdentityIDNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -286,11 +290,13 @@ func (o *GetIdentityIDUnreachable) Code() int {
 }
 
 func (o *GetIdentityIDUnreachable) Error() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdUnreachable  %+v", 520, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdUnreachable %s", 520, payload)
 }
 
 func (o *GetIdentityIDUnreachable) String() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdUnreachable  %+v", 520, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdUnreachable %s", 520, payload)
 }
 
 func (o *GetIdentityIDUnreachable) GetPayload() models.Error {
@@ -300,7 +306,7 @@ func (o *GetIdentityIDUnreachable) GetPayload() models.Error {
 func (o *GetIdentityIDUnreachable) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -352,11 +358,13 @@ func (o *GetIdentityIDInvalidStorageFormat) Code() int {
 }
 
 func (o *GetIdentityIDInvalidStorageFormat) Error() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdInvalidStorageFormat  %+v", 521, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdInvalidStorageFormat %s", 521, payload)
 }
 
 func (o *GetIdentityIDInvalidStorageFormat) String() string {
-	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdInvalidStorageFormat  %+v", 521, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /identity/{id}][%d] getIdentityIdInvalidStorageFormat %s", 521, payload)
 }
 
 func (o *GetIdentityIDInvalidStorageFormat) GetPayload() models.Error {
@@ -366,7 +374,7 @@ func (o *GetIdentityIDInvalidStorageFormat) GetPayload() models.Error {
 func (o *GetIdentityIDInvalidStorageFormat) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 

@@ -38,7 +38,7 @@ type BackendAddress struct {
 	Preferred bool `json:"preferred,omitempty"`
 
 	// State of the backend for load-balancing service traffic
-	// Enum: [active terminating quarantined maintenance]
+	// Enum: ["active","terminating","quarantined","maintenance"]
 	State string `json:"state,omitempty"`
 
 	// Backend weight
@@ -75,7 +75,7 @@ func (m *BackendAddress) validateIP(formats strfmt.Registry) error {
 	return nil
 }
 
-var backendAddressTypeStatePropEnum []interface{}
+var backendAddressTypeStatePropEnum []any
 
 func init() {
 	var res []string

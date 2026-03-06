@@ -21,17 +21,23 @@ Alban Crequy                            alban@kinvolk.io
 Aleksander Mistewicz                    amistewicz@google.com
 Aleksei Zakharov                        zakharov.a.g@yandex.ru
 Alexander Alemayhu                      alexander@alemayhu.com
-Alexander Berger                        alex-berger@users.noreply.github.com
+Alexander Berger                        alex-berger@gmx.ch
 Alexander Block                         ablock84@gmail.com
+Alexandre Barone                        abalexandrebarone@gmail.com
 Alexandre Perrin                        alex@isovalent.com
 Alexei Starovoitov                      alexei.starovoitov@gmail.com
 Alexey Grevtsev                         alexey.grevtcev@gmail.com
+Alexis La Goutte                        alexis.lagoutte@gmail.com
 Alex Katsman                            alexkats@google.com
+Alex Melhem                             alex.melhem@datadoghq.com
 Alex Romanov                            alex@romanov.ws
 Alex Szakaly                            alex.szakaly@gmail.com
 Alex Waring                             alex.waring@starlingbank.com
+alimehrabikoshki                        79400736+alimehrabikoshki@users.noreply.github.com
 Alkama Hasan                            gl3118@myamu.ac.in
 Alois Petutschnig                       alois@petutschnig.net
+Alvaro Aleman                           alvaroaleman@users.noreply.github.com
+Alvaro Uria                             alvaro.uria@isovalent.com
 Amey Bhide                              amey@covalent.io
 Amir Kheirkhahan                        amir.kheirkhahan@dbschenker.com
 amitmavgupta                            115551423+amitmavgupta@users.noreply.github.com
@@ -44,6 +50,7 @@ Andree Klattenhoff                      mail@andr.ee
 Andrei Kvapil                           kvapss@gmail.com
 André Martins                           andre@cilium.io
 Andrew Bulford                          andrew.bulford@form3.tech
+Andrew E. Timmes                        atimmes@seatgeek.com
 Andrew Holt                             andrew.holt@utmost.co
 Andrew Li                               hui0787411@163.com
 Andrew Sauber                           2046750+asauber@users.noreply.github.com
@@ -70,11 +77,14 @@ Anton Ippolitov                         anton.ippolitov@datadoghq.com
 Antoni Zawodny                          zawodny@google.com
 Anton Protopopov                        aspsk@isovalent.com
 Anton Tykhyy                            atykhyy@gmail.com
+Antony Reynaud                          antony.reynaud@isovalent.com
 Anubhab Majumdar                        anmajumdar@microsoft.com
 Anurag Aggarwal                         anurag.aggarwal@flipkart.com
 Archana Shinde                          archana.m.shinde@intel.com
+Archer Wu                               archerwu9425@icloud.com
 Ardika Bagus                            me@ardikabs.com
 Arika Chen                              eaglesora@gmail.com
+Arkadiusz Kaliwoda (akaliwod)           akaliwod@cisco.com
 Arnaud Meukam                           ameukam@gmail.com
 Arseniy Belorukov                       a.belorukov@team.bumble.com
 Arthur Chiao                            arthurchiao@hotmail.com
@@ -85,14 +95,17 @@ Arvind Soni                             arvind@covalent.io
 Ashley Reese                            ashley.reese@firma.seznam.cz
 Ashray Jain                             ashrayj@palantir.com
 Ashwin Paranjpe                         ashwin@covalent.io
+Ashwin Pillai                           pillaiashwin96@gmail.com
 Assiya Khuzyakhmetova                   assiya.khuzyakhmetova@nu.edu.kz
 Atkins Chang                            atkinschang@gmail.com
 Augustas Berneckas                      a.berneckas@gmail.com
+Aurelien Benoist                        aurelien.benoist@sony.com
 Austin Cawley-Edwards                   austin.cawley@gmail.com
 AwesomePatrol                           AwesomePatrol@users.noreply.github.com
 ayesha khaliq                           ayeshakhaliqrana@gmail.com
 Ayush Dwivedi                           ayush.dwivedi@accuknox.com
 bakito                                  github@bakito.ch
+Barış Ekin Yıldırım                     101638632+beyildirim@users.noreply.github.com
 Barun Acharya                           barun1024@gmail.com
 Basit Mustafa                           basit.mustafa@gmail.com
 Beatriz Martínez                        beatriz@isovalent.com
@@ -100,6 +113,7 @@ Benjamin Leggett                        benjamin.leggett@solo.io
 Benjamin Pineau                         benjamin.pineau@datadoghq.com
 Benoît Sauvère                          benoit.sauvere@backmarket.com
 Bernard Halas                           bernard.halas@berops.com
+Bernardo Soares                         bersoare@cisco.com
 Bill Mulligan                           billmulligan516@gmail.com
 Bingshen Wang                           bingshen.wbs@alibaba-inc.com
 Bingwu Yang                             detailyang@gmail.com
@@ -114,6 +128,7 @@ Brandon Ewing                           brandon.ewing@imc.com
 Brandon McNama                          brandonmcnama@outlook.com
 Brian Payne                             payne.in.the.brian@gmail.com
 Brian Topping                           brian@coglative.com
+brlbil                                  birol@cilium.io
 Bruno Miguel Custódio                   brunomcustodio@gmail.com
 Bryan Stenson                           bryan.stenson@okta.com
 bzsuni                                  bingzhe.sun@daocloud.io
@@ -125,6 +140,7 @@ Carlos Castro                           carlos.castro@jumo.world
 Carson Anderson                         carson.anderson@goteleport.com
 Carson Yang                             yangchuansheng33@gmail.com
 Casey Callendrello                      cdc@isovalent.com
+cdtzabra                                22188574+cdtzabra@users.noreply.github.com
 Cezary Zawadka                          czawadka@google.com
 Chance Zibolski                         chance.zibolski@gmail.com
 Changyu Wang                            changyuwang@tencent.com
@@ -150,6 +166,7 @@ Christoph Puhl                          cpu@isovalent.com
 Chris Werner Rau                        cwrau@cwrau.info
 ChrsMark                                chrismarkou92@gmail.com
 Cilium Imagebot                         noreply@cilium.io
+Cilium Release Bot                      noreply@cilium.io
 Cintia Sanchez Garcia                   cynthiasg@icloud.com
 CJ Virtucio                             cjv287@gmail.com
 Claudia J. Kang                         claudiajkang@gmail.com
@@ -159,6 +176,7 @@ cndoit18                                cndoit18@outlook.com
 Connor Jones                            cj@cjmakes.com
 Cookie Wang                             luckymrwang@163.com
 cornfeedhobo                            cornfeedhobo@fuzzlabs.org
+Cory Snyder                             csnyder@1111systems.com
 Craig Box                               craig.box@gmail.com
 cui fliter                              imcusg@gmail.com
 Cynthia Thomas                          cynthia@covalent.io
@@ -167,6 +185,7 @@ Cyril Scetbon                           cscetbon@gmail.com
 czybjtu                                 smartczy@outlook.com
 Dale Ragan                              dale.ragan@sap.com
 Dalton Hubble                           dghubble@gmail.com
+Damian Sawicki                          dsawicki@google.com
 Dan Everton                             deverton@godaddy.com
 Daneyon Hansen                          daneyon.hansen@solo.io
 Đặng Minh Dũng                          dungdm93@live.com
@@ -187,6 +206,7 @@ Darshan Chaudhary                       deathbullet@gmail.com
 DaShaun                                 826271+dashaun@users.noreply.github.com
 David Bimmler                           david.bimmler@isovalent.com
 David Birks                             davidebirks@gmail.com
+David Boslee                            david@goteleport.com
 David Bouchare                          david.bouchare@datadoghq.com
 David Calvert                           david@0xdc.me
 David Cheng                             david.cheng@shopline.com
@@ -199,8 +219,9 @@ David Wolffberg                         1350533+wolffberg@users.noreply.github.c
 Dawn                                    lx1960753013@gmail.com
 dddddai                                 dddwq@foxmail.com
 Dean                                    22192242+saintdle@users.noreply.github.com
+Dee Kryvenko                            dee@selfcloud.tech
 Deepesha Burse                          deepesha.3007@gmail.com
-Deepesh Pathak                          deepshpathak@gmail.com
+Deepesh Pathak                          deepesh.pathak@isovalent.com
 Denis GERMAIN                           dgermain@deezer.com
 Denis Khachyan                          khachyanda.gmail.com
 Derek Gaffney                           17263955+gaffneyd4@users.noreply.github.com
@@ -211,11 +232,13 @@ Dharma Bellamkonda                      dharma.bellamkonda@gmail.com
 Didier Durand                           durand.didier@gmail.com
 Diego Casati                            diego.casati@gmail.com
 Dima Pugachev                           krabradosty@gmail.com
+Dimitar Kanaliev                        dimitar.kanaliev@siteground.com
 Dipankar Das                            dipankardas0115@gmail.com
 Divine Odazie                           dodazie@gmail.com
 Divya Mohan                             divya.mohan0209@gmail.com
 Divyansh Kamboj                         divyansh.kamboj@accuknox.com
 Divya Rani                              ranidivya063@gmail.com
+diyi0926                                36549163+diyi0926@users.noreply.github.com
 Djalal Harouni                          tixxdz@gmail.com
 Dmitriy Zinin                           admin@kami-no.ru
 Dmitry Ilyevsky                         dilyevsky@mux.com
@@ -233,9 +256,11 @@ Dylan Reimerink                         dylan.reimerink@isovalent.com
 Ekene Nwobodo                           nwobodoe71@gmail.com
 Electron                                alokaks601@gmail.com
 El-Fadel Bonfoh                         elfadel@accuknox.com
+Elias Hernandez                         elirayhernandez@gmail.com
 eliranw                                 39266788+eliranw@users.noreply.github.com
 Ellie Springsteen                       ellie.springsteen@appian.com
 Eloy Coto                               eloy.coto@acalustra.com
+Emily Shepherd                          emily@redcoat.dev
 Emin Aktas                              eminaktas34@gmail.com
 Emmanuel T Odeke                        emmanuel@orijtech.com
 Emre Savcı                              emre.savci@trendyol.com
@@ -270,9 +295,12 @@ Francois Allard                         francois@breathelife.com
 François Joulaud                        francois.joulaud@radiofrance.com
 Frank Villaro-Dixon                     frank.villaro@infomaniak.com
 Frederic Branczyk                       fbranczyk@gmail.com
+Fred Heinecke                           fred.heinecke@yahoo.com
 Fred Hsu                                fredlhsu@gmail.com
 Fredrik Lönnegren                       fredrik.lonnegren@gmail.com
+fristonio                               deepeshpathak09@gmail.com
 Fulvio Risso                            fulvio.risso@polito.it
+g0gn                                    chhabragdeep@gmail.com
 gailsuccess                             157372272+gailsuccess@users.noreply.github.com
 Gaurav Genani                           h3llix.pvt@gmail.com
 Gaurav Yadav                            gaurav.dev.iiitm@gmail.com
@@ -294,6 +322,8 @@ guangwu                                 guoguangwug@gmail.com
 Guilherme Oki                           guilherme.oki@wildlifestudios.com
 Guilherme Souza                         101073+guilhermef@users.noreply.github.com
 Gunju Kim                               gjkim042@gmail.com
+hacktivist123                           akintayoshedrack@gmail.com
+Hadrien Patte                           hadrien.patte@datadoghq.com
 Haitao Li                               lihaitao@gmail.com
 Haiyue Wang                             haiyue.wang@intel.com
 Hang Yan                                hang.yan@hotmail.com
@@ -305,8 +335,9 @@ harsimran pabla                         hpabla@isovalent.com
 Hart Hoover                             hart.hoover@gmail.com
 Hector Monsalve                         hmonsalv@gmail.com
 Heiko Rothe                             me@heikorothe.com
-Hemanth Malla                           hemanth.malla@datadoghq.com
+Hemanth Malla                           vmalla@microsoft.com
 Hemslo Wang                             hemslo.wang@gmail.com
+Hiroki Hanada                           hiroki-hanada@cybozu.co.jp
 Hong Chen                               hong.chen.7219@gmail.com
 Hrittik                                 hrittikcom@gmail.com
 Huagong Wang                            wanghuagong@kylinos.cn
@@ -315,6 +346,7 @@ Hui Kong                                hui.kong@qunar.com
 Hunter Gregory                          42728408+huntergregory@users.noreply.github.com
 Hunter Massey                           hmassey@tradestation.com
 Husni Alhamdani                         dhanielluis@gmail.com
+Huweicai                                i@huweicai.com
 hxysayhi                                51870525+hxysayhi@users.noreply.github.com
 Ian Vernon                              ian@cilium.io
 Ifeanyi Ubah                            ify1992@yahoo.com
@@ -323,10 +355,12 @@ Ilia Chernov                            cherno8.ilya@gmail.com
 Ilya Dmitrichenko                       errordeveloper@gmail.com
 Ilya Shaisultanov                       ilya.shaisultanov@gmail.com
 Ioannis Androulidakis                   androulidakis.ioannis@gmail.com
+Isala Piyarisi                          mail@isala.me
 ishuar                                  ishansharma887@gmail.com
 Ivan Makarychev                         i.makarychev@tinkoff.ru
 Ivar Lazzaro                            ivarlazzaro@gmail.com
 Jack-R-lantern                          tjdfkr2421@gmail.com
+Jacob Henner                            code@ventricle.us
 Jacopo Nardiello                        jnardiello@users.noreply.github.com
 Jaff Cheng                              jaff.cheng.sh@gmail.com
 Jaime Caamaño Ruiz                      jcaamano@suse.com
@@ -338,11 +372,14 @@ Jan-Erik Rediger                        janerik@fnordig.de
 Jan Jansen                              jan.jansen@gdata.de
 Jan Mraz                                strudelpi@pm.me
 janvi01                                 janvibajo1@gmail.com
+Jared Ledvina                           jared.ledvina@datadoghq.com
 Jarno Rajahalme                         jarno@isovalent.com
 Jason Aliyetti                          jaliyetti@gmail.com
+Javier Vela                             fjvela@gmail.com
 Jean Raby                               jean@raby.sh
 Jed Salazar                             jedsalazar@gmail.com
 Jef Spaleta                             jspaleta@gmail.com
+Jeremy Bopp                             jeremy@bopp.net
 Jerry J. Muzsik                         jerrymuzsik@icloud.com
 Jesse Haka                              haka.jesse@gmail.com
 Jess Frazelle                           acidburn@microsoft.com
@@ -370,13 +407,16 @@ John Fastabend                          john.fastabend@gmail.com
 John Gardiner Myers                     jgmyers@proofpoint.com
 John Howard                             howardjohn@google.com
 John Karoyannis                         karoyannis@yahoo.com
+john-r-swyftx                           john.roche@swyftx.com.au
 John Watson                             johnw@planetscale.com
 John Zheng                              johnzhengaz@gmail.com
 Jomen Xiao                              jomenxiao@gmail.com
 Jonathan Davies                         jpds@protonmail.com
 Jonathan Grahl                          jonathan@keyholders.io
 Jones Shi                               shilei@hotstone.com.cn
+Jonny                                   jonny@linkpool.io
 Jooho Lee                               jhlee@si-analytics.ai
+Jordan Rife                             jrife@google.com
 Jorik Jonker                            jorik.jonker@eu.equinix.com
 Joseph-Irving                           joseph.irving500@gmail.com
 Joseph Ligier                           joseph.ligier@accenture.com
@@ -392,6 +432,7 @@ Julien Kassar                           github@kassisol.com
 Jun Chen                                answer1991.chen@gmail.com
 Junli Ou                                oujunli306@gmail.com
 Jussi Maki                              jussi@isovalent.com
+justin0u0                               mail@justin0u0.com
 kahirokunn                              okinakahiro@gmail.com
 Kaito Ii                                kaitoii1111@gmail.com
 Kaloyan Yordanov                        Kaloyan.Yordanov@starlizard.com
@@ -414,6 +455,7 @@ Koichiro Den                            den@klaipeden.com
 Konstantin Aksenov                      konstantin.aksenov@flant.com
 Kornilios Kourtis                       kornilios@isovalent.com
 kwakubiney                              kebiney@hotmail.com
+kysimmon                                kylesimmons96@protonmail.com
 Laurent Bernaille                       laurent.bernaille@datadoghq.com
 Lawrence Gadban                         lawrence.gadban@solo.io
 ldelossa                                louis.delos@gmail.com
@@ -421,6 +463,7 @@ Lehner Florian                          dev@der-flo.net
 Leiw                                    steven.l.wang@linux.intel.com
 Leonard Cohnen                          lc@edgeless.systems
 leonliao                                xiaobo.liao@gmail.com
+Liam Parker                             liamchat500@gmail.com
 Liang Zhou                              zhoul110@chinatelecom.cn
 Li Chengyuan                            chengyuanli@hotmail.com
 Li Chun                                 lichun823@gmail.com
@@ -432,6 +475,7 @@ Liu Qun                                 qunliu@zyhx-group.com
 liuxu                                   liuxu623@gmail.com
 Livingstone S E                         livingstone.s.e@gmail.com
 Li Yiheng                               lyhutopi@gmail.com
+Liyi Huang                              pdshly@gmail.com
 Liz Rice                                liz@lizrice.com
 log1cb0mb                               nabeelnrana@gmail.com
 Loïc Blot                               nerzhul@users.noreply.github.com
@@ -454,6 +498,7 @@ Madhu Challa                            madhu@cilium.io
 Madhusudan.C.S                          madhusudancs@gmail.com
 Mahadev Panchal                         mahadev.panchal@benisontech.com
 MaiReo                                  sawako.saki@gmail.com
+Mais                                    mai.saleh@siemens.com
 Maksym Lushpenko                        iviakciivi@gmail.com
 Manali Bhutiyani                        manali@covalent.io
 Mandar U Jog                            mjog@google.com
@@ -482,17 +527,19 @@ Markus Nilsson                          markus.nilsson@yubico.com
 Martin Charles                          martincharles07@gmail.com
 Martin Koppehel                         martin.koppehel@st.ovgu.de
 Martin Odstrcilik                       martin.odstrcilik@gmail.com
-Martynas Pumputis                       m@lambda.lt
+Martynas Pumputis                       martynas@isovalent.com
 Marvin Gaube                            dev@marvingaube.de
 Marwin Baumann                          56264798+marwinbaumannsbp@users.noreply.github.com
 Matej Gera                              matejgera@gmail.com
 Mathias Herzog                          mathu@gmx.ch
 Mathieu Parent                          math.parent@gmail.com
+Mathieu Payeur Levallois                mpl@isovalent.com
 Mathieu Tortuyaux                       mtortuyaux@microsoft.com
 Mathis Joffre                           51022808+Joffref@users.noreply.github.com
 Matt Anderson                           matanderson@equinix.com
 Matthew Fenwick                         mfenwick100@gmail.com
 Matthew Gumport                         me@gum.pt
+Matthias Baur                           m.baur@syseleven.de
 Matthieu Antoine                        matthieu.antoine@jumo.world
 Matthieu MOREL                          matthieu.morel35@gmail.com
 Matt Layher                             mdlayher@gmail.com
@@ -521,6 +568,7 @@ Michael Vorburger                       vorburger@redhat.com
 Michal Rostecki                         vadorovsky@gmail.com
 Michal Siwinski                         siwy@google.com
 Michi Mutsuzaki                         michi@isovalent.com
+Mikael Johansson                        mik.json@gmail.com
 Mike Fedosin                            mfedosin@gmail.com
 MikeLing                                sabergeass@gmail.com
 Mike Mwanje                             mwanjemike767@gmail.com
@@ -532,8 +580,8 @@ Mohit Marathe                           mohitmarathe23@gmail.com
 Moritz Eckert                           m1gh7ym0@gmail.com
 Moritz Johner                           beller.moritz@googlemail.com
 Moshe Immerman                          moshe.immerman@vitalitygroup.com
+mrproliu                                741550557@qq.com
 mvtab                                   mvtabilitas@protonmail.com
-naoki-take                              naoki-take@cybozu.co.jp
 Natalia Reka Ivanko                     natalia@isovalent.com
 Nate Sweet                              nathanjsweet@pm.me
 Nate Taylor                             ntaylor1781@gmail.com
@@ -548,21 +596,23 @@ Neil Seward                             neil.seward@elasticpath.com
 Neil Wilson                             neil@aldur.co.uk
 Neutrollized                            glen.yu@gmail.com
 Nick M                                  4718+rkage@users.noreply.github.com
-Nick Young                              nick@isovalent.com
+Nick Young                              ynick@cisco.com
 Niclas Mietz                            solidnerd@users.noreply.github.com
 Nico Berlee                             nico.berlee@on2it.net
 Nicolas Busseneau                       nicolas@isovalent.com
-Nico Vibert                             nicolas.vibert@isovalent.com
+Nico Vibert                             nvibert@cisco.com
 Nikhil Jha                              nikhiljha@users.noreply.github.com
 Nikhil Sharma                           nikhilsharma230303@gmail.com
 Nikolay Aleksandrov                     nikolay@isovalent.com
 Nikolay Nikolaev                        nikolay.nikolaev@isovalent.com
+Nimisha Mehta                           nimishamehta5@gmail.com
 Nirmoy Das                              ndas@suse.de
 Nishant Burte                           nburte@google.com
 Nitish Malhotra                         nitishm@microsoft.com
 Nitish Tiwari                           nitish@parseable.io
 Noel Georgi                             git@frezbo.dev
 nrnrk                                   noriki6t@gmail.com
+nueavv                                  nuguni@kakao.com
 nuwa                                    nuwa@yannis.codes
 nxyt                                    lolnoxy@gmail.com
 Odin Ugedal                             ougedal@palantir.com
@@ -575,6 +625,7 @@ Oliver Wang                             a0924100192@gmail.com
 Omar Aloraini                           ooraini.dev@gmail.com
 Ondrej Blazek                           ondrej.blazek@firma.seznam.cz
 Ondrej Sika                             ondrej@ondrejsika.com
+oneumyvakin                             oneumyvaking@mail.ru
 Oshan Galwaduge                         oshan304@gmail.com
 Osthues                                 osthues.matthias@gmail.com
 Ovidiu Tirla                            otirla@google.com
@@ -590,6 +641,7 @@ Pat Riehecky                            riehecky@fnal.gov
 Patrik Cyvoct                           patrik@ptrk.io
 Paul Bailey                             spacepants@users.noreply.github.com
 Paul Chaignon                           paul.chaignon@gmail.com
+Paulo Castello da Costa                 pcastello@google.com
 Paulo Gomes                             pjbgf@linux.com
 Pavel Pavlov                            40396270+PavelPavlov46@users.noreply.github.com
 Paweł Prażak                            pawelprazak@users.noreply.github.com
@@ -601,16 +653,18 @@ Peter Slovak                            slovak.peto@gmail.com
 Petr Baloun                             petr.baloun@firma.seznam.cz
 Philippe Lafoucrière                    philippe.lafoucriere@gmail.com
 Philipp Gniewosz                        philipp.gniewosz@daimlertruck.com
-Philip Schmid                           philip.schmid@isovalent.com
+Philip Schmid                           phisch@cisco.com
 Pierre-Yves Aillet                      pyaillet@gmail.com
 Pieter van der Giessen                  pieter@pionative.com
 Pranavi Roy                             pranvyr@gmail.com
 Prashanth.B                             beeps@google.com
 Pratyush Singhal                        psinghal20@gmail.com
+Praveen Krishna                         pkrishn@google.com
 Priya Sharma                            Priya.Sharma6693@gmail.com
 Qasim Sarfraz                           qasim.sarfraz@esailors.de
 Qifeng Guo                              qifeng.guo@daocloud.io
 Qingchuan Hao                           qinhao@microsoft.com
+Quang Nguyen                            nguyenquang@microsoft.com
 Quentin Monnet                          qmo@qmon.net
 Raam                                    ram29@bskyb.com
 Rachid Zarouali                         rachid.zarouali@sevensphere.io
@@ -627,6 +681,7 @@ Rauan Mayemir                           rauan@mayemir.io
 rawmind0                                rawmind@gmail.com
 Ray Bejjani                             ray.bejjani@gmail.com
 Raymond de Jong                         raymond.dejong@isovalent.com
+RayyanSeliya                            rayyanseliya786@gmail.com
 Reilly Brogan                           reilly@reillybrogan.com
 Rei Shimizu                             Shikugawa@gmail.com
 Remi Gelinas                            mail@remigelin.as
@@ -636,16 +691,20 @@ Renaud Gaubert                          renaud@openai.com
 Rene Luria                              rene@luria.ch
 René Veenhuis                           re.veenhuis@gmail.com
 Rene Zbinden                            rene.zbinden@postfinance.ch
+renyunkang                              rykren1998@gmail.com
 Richard Lavoie                          richard.lavoie@logmein.com
 Richard Tweed                           RichardoC@users.noreply.github.com
 Ricky Ho                                horicky78@gmail.com
 Rio Kierkels                            riokierkels@gmail.com
+Ritwik Ranjan                           ritwikranjan@microsoft.com
 Robin Elfrink                           robin@15augustus.nl
 Robin Gögge                             r.goegge@isovalent.com
-Robin Hahling                           robin.hahling@gw-computing.net
+Robin Hahling                           code@hahling.ch
+Rob Scott                               robertjscott@google.com
 Rocky Chen                              40374064+rockc2020@users.noreply.github.com
 Rodrigo Chacon                          rochacon@gmail.com
 Romain Lenglet                          rlenglet@google.com
+Romain Winieski                         winieski@progress.com
 Roman Ptitcyn                           romanspb@yahoo.com
 Romuald Zdebskiy                        zdebskiy@hotmail.com
 Ronald van Zantvoort                    the.loeki@gmail.com
@@ -663,6 +722,7 @@ Saim Safdar                             59512053+Saim-Safdar@users.noreply.githu
 Saiyam Pathak                           saiyam@civo.com
 Salvatore Mazzarino                     salvatore@accuknox.com
 Sami Yessou                             fnzv@users.noreply.github.com
+Sam Morrison                            sorrison@gmail.com
 Samuel Lang                             gh@lang-sam.de
 Samuel Torres                           samuelpirestorres@gmail.com
 Sander Timmerman                        stimmerman@schubergphilis.com
@@ -678,6 +738,7 @@ Sebastian Rojo                          arpagon@gmail.com
 Sebastian Wicki                         sebastian@isovalent.com
 Sebastien Lafond                        sebastien.lafond@cdiscount.com
 Sebastien Thomas                        prune@lecentre.net
+Sekhar Sankaramanchi                    sekhar@isovalent.com
 Sergey Generalov                        sergey@isovalent.com
 Sergey Monakhov                         monakhov@puzl.ee
 Sergey Shevchenko                       sergeyshevchdevelop@gmail.com
@@ -687,6 +748,7 @@ Shane Utt                               shaneutt@linux.com
 Shantanu Deshpande                      shantanud106@gmail.com
 Shunpoco                                tkngsnsk313320@gmail.com
 Sigurd Spieckermann                     sigurd.spieckermann@gmail.com
+Simone Magnani                          simone.magnani@isovalent.com
 Simone Sciarrati                        s.sciarrati@gmail.com
 Simon Felding                           45149055+simonfelding@users.noreply.github.com
 Simon Pasquier                          spasquier@mirantis.com
@@ -695,10 +757,13 @@ Smaine Kahlouch                         smainklh@gmail.com
 soggiest                                nicholas@isovalent.com
 spacewander                             spacewanderlzx@gmail.com
 Stacy Kim                               stacy.kim@ucla.edu
+Stefan Zwanenburg                       stefan@zwanenburg.info
 Stephen Martin                          lockwood@opperline.com
+Steve Gargan                            sgargan@qualtrics.com
 Steven Ceuppens                         steven.ceuppens@icloud.com
 Steven Dake                             steven.dake@gmail.com
 Steven Johnson                          sjdot@protonmail.com
+Steven Johnson                          sjohnson@palantir.com
 Steven Kreitzer                         skre@skre.me
 Steven Normore                          snormore@digitalocean.com
 Steven Shuang                           stevenshuang521@gmail.com
@@ -710,6 +775,7 @@ Su Fei                                  sofat1989@126.com
 Sugang Li                               sugangli@google.com
 Sven Haardiek                           sven.haardiek@uni-muenster.de
 Swaminathan Vasudevan                   svasudevan@suse.com
+Syed Azeez                              syedazeez337@gmail.com
 Taeung Song                             treeze.taeung@gmail.com
 Taizeng Wu                              wutaizeng@gmail.com
 Takayoshi Nishida                       takayoshi.nishida@gmail.com
@@ -733,6 +799,7 @@ Tim Horner                              timothy.horner@isovalent.com
 Timo Beckers                            timo@isovalent.com
 Timo Reimann                            ttr314@googlemail.com
 Timur Solodovnikov                      timur.solodovnikov@clickhouse.com
+tkna                                    naoki-take@cybozu.co.jp
 Tobias Brunner                          tobias.brunner@vshn.ch
 Tobias Klauser                          tobias@cilium.io
 Tobias Kohlbau                          tobias@kohlbau.de
@@ -758,8 +825,10 @@ Vadim Ponomarev                         velizarx@gmail.com
 vakr                                    vakr@microsoft.com
 Valas Valancius                         valas@google.com
 Vance Li                                vanceli@tencent.com
+verysonglaa                             39988258+verysonglaa@users.noreply.github.com
 Vigneshwaren Sunder                     vickymailed@gmail.com
 viktor-kurchenko                        viktor.kurchenko@isovalent.com
+Viktor Kurchenko                        viktor.kurchenko@isovalent.com
 Viktor Kuzmin                           kvaster@gmail.com
 Viktor Oreshkin                         imselfish@stek29.rocks
 Ville Ojamo                             bluikko@users.noreply.github.com
@@ -794,13 +863,18 @@ Xiaoqing                                xiaoqingnb@gmail.com
 Xiaoyang Zhu                            zhuxiaoyang1996@gmail.com
 XiaozhiD-web                            chuanzhi.dai@daocloud.io
 Xin Li                                  xin.li@daocloud.io
+xinwenqiang                             xinwenqiang@bytedance.com
 Xinyuan Zhang                           zhangxinyuan@google.com
 yanggang                                gang.yang@daocloud.io
 yanhongchang                            yanhongchang@100tal.com
+Yann ILAS                               yann.ilas@gmail.com
+Yash Israni                             yashisrani52@gmail.com
 Yash Shetty                             yashshetty@google.com
 Ye Sijun                                junnplus@gmail.com
 Yiannis Yiakoumis                       yiannis@selfienetworks.com
 Yingnan Zhang                           342144303@qq.com
+yogesh1801                              yogeshsingla481@gmail.com
+Yogi Suthari                            yrsuthari@gmail.com
 Yongkun Gui                             ygui@google.com
 Yosh de Vos                             yosh@elzorro.nl
 youhonglian                             honglian.you@daocloud.io
@@ -811,6 +885,7 @@ Yugo Kobayashi                          kobdotsh@gmail.com
 yulng                                   wei.yang@daocloud.io
 Yurii Dzobak                            yurii.dzobak@lotusflare.com
 Yurii Komar                             Subreptivus@gmail.com
+Yusho Yamaguchi                         yusho.yamaguchi@sony.com
 Yusuke Suzuki                           yusuke.suzuki@isovalent.com
 Yutaro Hayakawa                         yutaro.hayakawa@isovalent.com
 Yves Blusseau                           yves.blusseau@acoss.fr
@@ -821,7 +896,10 @@ Zhang Qiang                             qiangzhang@qiyi.com
 Zhiyuan Hou                             zhiyuan2048@linux.alibaba.com
 zhouhaibing089                          zhouhaibing089@gmail.com
 Zhu Yan                                 hackzhuyan@gmail.com
+Zijian Zhang                            zz2795@columbia.edu
 Zisis Lianas                            zl@consol.de
+zzuckerfrei                             seonmin1219@gmail.com
+尤理衡 (Li-Heng Yu)                     007seadog@gmail.com
 
 The following additional people are mentioned in commit logs as having provided
 helpful bug reports, suggestions or have otherwise provided value to the

@@ -9,6 +9,8 @@ package metrics
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type GetMetricsReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *GetMetricsReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *GetMetricsReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewGetMetricsOK()
@@ -88,11 +90,13 @@ func (o *GetMetricsOK) Code() int {
 }
 
 func (o *GetMetricsOK) Error() string {
-	return fmt.Sprintf("[GET /metrics/][%d] getMetricsOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /metrics/][%d] getMetricsOK %s", 200, payload)
 }
 
 func (o *GetMetricsOK) String() string {
-	return fmt.Sprintf("[GET /metrics/][%d] getMetricsOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[GET /metrics/][%d] getMetricsOK %s", 200, payload)
 }
 
 func (o *GetMetricsOK) GetPayload() []*models.Metric {
@@ -102,7 +106,7 @@ func (o *GetMetricsOK) GetPayload() []*models.Metric {
 func (o *GetMetricsOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -153,11 +157,11 @@ func (o *GetMetricsInternalServerError) Code() int {
 }
 
 func (o *GetMetricsInternalServerError) Error() string {
-	return fmt.Sprintf("[GET /metrics/][%d] getMetricsInternalServerError ", 500)
+	return fmt.Sprintf("[GET /metrics/][%d] getMetricsInternalServerError", 500)
 }
 
 func (o *GetMetricsInternalServerError) String() string {
-	return fmt.Sprintf("[GET /metrics/][%d] getMetricsInternalServerError ", 500)
+	return fmt.Sprintf("[GET /metrics/][%d] getMetricsInternalServerError", 500)
 }
 
 func (o *GetMetricsInternalServerError) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {

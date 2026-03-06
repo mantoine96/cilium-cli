@@ -9,6 +9,8 @@ package connectivity
 // Editing this file might prove futile when you re-run the swagger generate command
 
 import (
+	"encoding/json"
+	stderrors "errors"
 	"fmt"
 	"io"
 
@@ -24,7 +26,7 @@ type PutStatusProbeReader struct {
 }
 
 // ReadResponse reads a server response into the received o.
-func (o *PutStatusProbeReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
+func (o *PutStatusProbeReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (any, error) {
 	switch response.Code() {
 	case 200:
 		result := NewPutStatusProbeOK()
@@ -94,11 +96,13 @@ func (o *PutStatusProbeOK) Code() int {
 }
 
 func (o *PutStatusProbeOK) Error() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeOK %s", 200, payload)
 }
 
 func (o *PutStatusProbeOK) String() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeOK  %+v", 200, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeOK %s", 200, payload)
 }
 
 func (o *PutStatusProbeOK) GetPayload() *models.HealthStatusResponse {
@@ -110,7 +114,7 @@ func (o *PutStatusProbeOK) readResponse(response runtime.ClientResponse, consume
 	o.Payload = new(models.HealthStatusResponse)
 
 	// response payload
-	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
@@ -161,11 +165,11 @@ func (o *PutStatusProbeForbidden) Code() int {
 }
 
 func (o *PutStatusProbeForbidden) Error() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeForbidden ", 403)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeForbidden", 403)
 }
 
 func (o *PutStatusProbeForbidden) String() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeForbidden ", 403)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeForbidden", 403)
 }
 
 func (o *PutStatusProbeForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -218,11 +222,13 @@ func (o *PutStatusProbeFailed) Code() int {
 }
 
 func (o *PutStatusProbeFailed) Error() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeFailed  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeFailed %s", 500, payload)
 }
 
 func (o *PutStatusProbeFailed) String() string {
-	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeFailed  %+v", 500, o.Payload)
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[PUT /status/probe][%d] putStatusProbeFailed %s", 500, payload)
 }
 
 func (o *PutStatusProbeFailed) GetPayload() models.Error {
@@ -232,7 +238,7 @@ func (o *PutStatusProbeFailed) GetPayload() models.Error {
 func (o *PutStatusProbeFailed) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
 		return err
 	}
 
